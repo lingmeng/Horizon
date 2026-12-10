@@ -1,11 +1,9 @@
 name: Daily Horizon Summary
 
 on:
-  schedule:
-    # GitHub scheduled workflows use UTC. 23:37 UTC is 07:37 Asia/Shanghai.
-    # The off-zero minute avoids top-of-hour scheduler congestion, which can
-    # delay or silently drop scheduled runs.
-    - cron: '37 23 * * *'
+  # GitHub's built-in scheduler proved unreliable for this repo (runs silently
+  # dropped for days). An external cron on the owner's server triggers this
+  # workflow via workflow_dispatch daily at 23:37 UTC (07:37 Asia/Shanghai).
   workflow_dispatch:      # Allow manual trigger
 
 jobs:
