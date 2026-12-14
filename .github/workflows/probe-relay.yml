@@ -1,0 +1,65 @@
+name: Probe relay (temporary)
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe relay request shapes
+        env:
+          RELAY_KEY: ${{ secrets.LNG_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          BASE = "https://lngapi.rapiddeals.com/v1"
+          KEY = os.environ["RELAY_KEY"]
+          M = "rs/gpt-6.1-terra"
+          SYS = "You are a JSON-only assistant. Reply with minified JSON only."
+          USER = 'Return {"ok": true, "n": 1} and nothing else.'
+
+          def call(path, body):
+              req = urllib.request.Request(
+                  BASE + path, data=json.dumps(body).encode(),
+                  headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"},
+                  method="POST")
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      return r.status, json.loads(r.read())
+              except urllib.error.HTTPError as e:
+                  raw = e.read().decode(errors="replace")
+                  try:
+                      msg = json.loads(raw)["error"]["message"]
+                  except Exception:
+                      msg = raw
+                  return e.code, {"_err": msg}
+              except Exception as e:
+                  return "EXC", {"_err": repr(e)}
+
+          def show(tag, path, body):
+              status, data = call(path, body)
+              print(f"=== {tag}  POST {path} -> HTTP {status}")
+              if "_err" in data:
+                  print("    ERR:", str(data["_err"])[:500].replace("\n", " "))
+                  return
+              if "choices" in data:
+                  print("    content:", repr((data["choices"][0]["message"].get("content") or "")[:120]))
+                  print("    finish:", data["choices"][0].get("finish_reason"), "| usage:", data.get("usage"))
+              else:
+                  out = data.get("output")
+                  kinds = [o.get("type") for o in out] if isinstance(out, list) else out
+                  print("    output types:", kinds, "| status:", data.get("status"))
+                  print("    text:", repr((data.get("output_text") or "")[:120]))
+                  print("    usage:", data.get("usage"), "| error:", data.get("error"))
+
+          msgs = [{"role": "system", "content": SYS}, {"role": "user", "content": USER}]
+          chat = {"model": M, "messages": msgs, "temperature": 0.3, "max_tokens": 64}
+          show("C1 chat: no response_format", "/chat/completions", chat)
+          show("C2 chat: + response_format", "/chat/completions", {**chat, "response_format": {"type": "json_object"}})
+          show("C3 chat: no response_format, max_completion_tokens", "/chat/completions", {**chat, "max_completion_tokens": chat.pop("max_tokens")})
+
+          resp = {"model": M, "instructions": SYS, "input": [{"role": "user", "content": USER}], "max_output_tokens": 64}
+          show("R1 responses: text.format json_object", "/responses", {**resp, "text": {"format": {"type": "json_object"}}})
+          show("R2 responses: no text.format", "/responses", resp)
+          show("R3 responses: + temperature", "/responses", {**resp, "temperature": 0.3})
+          show("R4 responses: chat-style messages body", "/responses", {"model": M, "messages": msgs, "max_tokens": 64})
+          PY
