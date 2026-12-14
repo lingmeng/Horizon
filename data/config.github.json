@@ -1,7 +1,7 @@
 {
   "ai": {
     "provider": "openai",
-    "model": "rs/gpt-6.1-terra",
+    "model": "ra/gpt-6.1-terra",
     "base_url": "https://lngapi.rapiddeals.com/v1",
     "api_key_env": "LNG_API_KEY",
     "temperature": 0.3,
