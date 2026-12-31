@@ -5,257 +5,199 @@ date: 2026-12-31
 lang: en
 ---
 
-> From 34 items, 13 important content pieces were selected
+> From 31 items, 9 important content pieces were selected
 
 ---
 
 **Technology News**
-1. [Ladybird browser becomes available for Windows](#item-tech-news-1) ⭐️ 7.0/10
-2. [Terminal Fingerprinting Beyond TERM=xterm-256color](#item-tech-news-2) ⭐️ 7.0/10
-3. [California Customers to Gain Right to Human Support](#item-tech-news-3) ⭐️ 7.0/10
-4. [glibc flaw reportedly enables local root access through language settings](#item-tech-news-4) ⭐️ 7.0/10
-5. [Alibaba Releases Qwen-Audio-4 Speech Models](#item-tech-news-5) ⭐️ 7.0/10
-6. [Qwen releases Qwen-Image-3.5 for generation and editing](#item-tech-news-6) ⭐️ 7.0/10
-7. [Xiaomi unveils Robotics-2 embodied model](#item-tech-news-7) ⭐️ 7.0/10
-8. [China’s First Mandatory L2 Driving Assistance Standard Takes Effect](#item-tech-news-8) ⭐️ 7.0/10
-9. [Greece to restrict social media use for children under 15](#item-tech-news-9) ⭐️ 7.0/10
-10. [SpaceX reportedly halted Grok training using Anthropic models](#item-tech-news-10) ⭐️ 7.0/10
+1. [Report Alleges Claude Desktop Shared Chat Titles With Sift](#item-tech-news-1) ⭐️ 8.0/10
+2. [ChatGPT Desktop Reportedly Sent Local Code Despite Privacy Settings](#item-tech-news-2) ⭐️ 8.0/10
+3. [US agencies urge post-quantum migration as NIST updates deadlines](#item-tech-news-3) ⭐️ 8.0/10
+4. [River AI Presents 2.66T-Parameter River-1-Base](#item-tech-news-4) ⭐️ 7.0/10
+5. [Grok 5 Post Prompts Discussion of Model Training and Safeguards](#item-tech-news-5) ⭐️ 7.0/10
+6. [Self-reproducing loop reportedly spans 9,502 programming languages](#item-tech-news-6) ⭐️ 7.0/10
+7. [Anthropic blocked intrusion attempts similar to Google breach, source says](#item-tech-news-7) ⭐️ 7.0/10
+8. [ReconX Finds iPhone Exploit Tools on Over 2,000 Websites](#item-tech-news-8) ⭐️ 7.0/10
 
 **Financial News**
-1. [Fed officials expect further rate increases](#item-finance-news-1) ⭐️ 8.0/10
-2. [Oracle reportedly plans Broadcom financing for OpenAI chips](#item-finance-news-2) ⭐️ 7.0/10
-3. [China sets rules for food delivery subsidies](#item-finance-news-3) ⭐️ 7.0/10
+1. [Report: Trump signs ban on China-linked vehicles](#item-finance-news-1) ⭐️ 7.0/10
 
 ---
 
 ## Technology News
 
 <a id="item-tech-news-1"></a>
-### [Ladybird browser becomes available for Windows](https://ladybird.org/posts/windows-alpha/) ⭐️ 7.0/10
+### [Report Alleges Claude Desktop Shared Chat Titles With Sift](https://github.com/DavidBellamy/claude-sift-beacon-evidence) ⭐️ 8.0/10
 
-Ladybird, a browser built on an independent engine, is now available for Windows. The supplied material does not specify system requirements or release features.
+A GitHub report alleges that Claude Desktop sent plaintext conversation titles to Sift, a third-party fraud service, through an Anthropic subdomain. The researcher also claims that requests from his Mac included his Claude account ID, device fingerprint and chat URLs. The supplied evidence does not independently establish the scope of the reported sharing.
 
-hackernews · frabjoused · Dec 30, 16:50 · [Discussion](https://news.ycombinator.com/item?id=51120999)
+hackernews · saaaaaam · Dec 31, 16:22 · [Discussion](https://news.ycombinator.com/item?id=51134890)
 
-**「Background」** Ladybird is an independent browser built from scratch rather than on Chromium. Before the Windows release, it was already available on macOS and Linux.
+**「Background」** Sift is a third-party fraud-detection service that businesses can use to flag suspicious activity. Third-party code can be loaded through a company-branded subdomain, so the address alone does not establish who receives the data.
 
-**「Developer experiences」** One developer reported using Ladybird as a rendering backend in the tgk terminal graphics framework and praised its embedding APIs and small runtime. Another commenter said some canvas-heavy sites and a WebAssembly musical instrument ran slower than Chrome in their macOS tests.
+**「Discussion」** One commenter objected to the reported sharing of sensitive chat titles. Another, who said they formerly worked at Sift, described how its customers can use fraud flags to trigger additional authentication, without confirming how Anthropic uses the service.
 
-**Tags**: `#Ladybird`, `#Web browsers`, `#Browser engines`, `#Windows`
+<details><summary>References</summary>
+<ul>
+<li>Sir, another spyware accusation has hit Anthropic - Reddit</li>
+
+</ul>
+</details>
+
+**Tags**: `#Claude Desktop`, `#privacy`, `#third-party tracking`, `#AI applications`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [Terminal Fingerprinting Beyond TERM=xterm-256color](https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color) ⭐️ 7.0/10
+### [ChatGPT Desktop Reportedly Sent Local Code Despite Privacy Settings](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) ⭐️ 8.0/10
 
-A video explores what information terminal emulators may reveal when they receive carefully crafted escape sequences. The supplied material provides limited detail about the demonstrations.
+A report alleges that ChatGPT Desktop sent local code changes to OpenAI even when training and analytics were disabled. In a response quoted by a commenter, an OpenAI representative attributed the uploads to a Codex app bug that sent changes after a turn, even with analytics disabled. The representative said the training opt-out was enforced server-side and respected in this case; the supplied response is truncated.
 
-hackernews · ryan-c · Dec 30, 13:37 · [Discussion](https://news.ycombinator.com/item?id=51118740)
+hackernews · ff00rr · Dec 31, 15:01 · [Discussion](https://news.ycombinator.com/item?id=51133672)
 
-**「Background」** Terminal escape sequences are control codes that can change a terminal’s behavior or request a response. They have a history of security issues, including keyboard-remapping attacks and command injection through window-title responses; HD Moore documented the latter in a 2003 paper.
+**「Background」** A Git diff records changes to files in a repository. Codex processes source code to carry out coding tasks, but the reported analytics collection was separate from that task processing.
 
-**「Community discussion」** Commenter jquast said terminals can be identified by differences in Unicode character-width measurements and cursor-position response timing. Another commenter argued that automatic detection using heuristics can be unreliable and intrusive, suggesting that users should instead be asked what output they want.
+**「Community discussion」** One commenter highlighted a report that untracked files outside .gitignore were uploaded without filename filtering or secret redaction, citing a synthetic .env.local file as a test example. That claim is not independently verified in the supplied material.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color/playlist">Playlist for &quot;40C3: Model Citizens&quot; - media.ccc.de</a></li>
+<li><a href="https://github.com/openai/codex/issues/71902">Codex Desktop sends raw Git diffs to analytics with analytics ...</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#terminal emulators`, `#fingerprinting`, `#privacy`, `#escape sequences`
+**Tags**: `#ChatGPT`, `#Codex`, `#privacy`, `#developer tools`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [California Customers to Gain Right to Human Support](https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/) ⭐️ 7.0/10
+### [US agencies urge post-quantum migration as NIST updates deadlines](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) ⭐️ 8.0/10
 
-A Washington Post report says California customers will soon gain a right to speak with a human when seeking customer support. The supplied material does not establish when the requirement takes effect or which businesses and services it covers.
+Five US government agencies, including the NSA, have called for faster migration to post-quantum cryptography. The report says updated NIST guidance deprecates elliptic-curve algorithms below 384 bits immediately and prohibits them after December 31, 2027. It also says RSA and certain other algorithms will be deprecated after 2028 and proposed for prohibition after 2032. The precise scope of those deadlines has not been independently verified.
 
-hackernews · cainxinth · Dec 30, 14:15 · [Discussion](https://news.ycombinator.com/item?id=51119124)
+telegram · zaihuapd · Dec 31, 01:54
 
-**「Background」** California’s AB 1609, the Right to Human Customer Service Act, also requires covered large businesses to disclose their customer-service chatbots.
+**「Background」** Post-quantum cryptography is designed to protect information against both conventional and future quantum computers, which could break widely used public-key algorithms. The December 30 statement follows a December 2 joint statement and provides the private sector with more detailed guidance.
 
-**「Community discussion」** One commenter described being unable to resolve a recycled phone number’s link to an existing neobank account through automated email support. Others argued that support quality matters more than whether the agent is human or AI, and questioned whether a scripted human agent could resolve problems any better.
+**「Impact」** Organizations using algorithms named in the statement, including P-256 and Ed25519, should check the guidance’s applicability and plan their migration accordingly. The statement calls for immediate mitigation of risks involving DSA, deprecated Diffie-Hellman groups and pairing-based cryptography.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://ethiquettes.ai/ai-laws/california-ab-1609-human-customer-service/">California AB 1609: Right to Human Customer Service Act</a></li>
+<li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">USG Follow - Up Joint Statement on Post - Quantum Cryptography</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#AI customer support`, `#technology regulation`, `#California`, `#customer service`
+**Tags**: `#后量子密码`, `#NIST`, `#密码迁移`, `#网络安全`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [glibc flaw reportedly enables local root access through language settings](https://x.com/sysxplore/status/2138055330793693479) ⭐️ 7.0/10
+### [River AI Presents 2.66T-Parameter River-1-Base](https://river.ai/river-1-base) ⭐️ 7.0/10
 
-A post claims that Wakefield’s AI agent found a 26-year-old glibc flaw that lets local users gain root access by changing language settings. It attributes the issue to UTF-7 error messages and claims the agent obtained root on Ubuntu, Debian, and Fedora. The post says a fix was released on December 8, but provides no CVE or affected version information.
+River AI presents River-1-Base as an open-weight model with 2.66 trillion parameters. The supplied material does not include technical details, benchmarks, download conditions, or independent verification of the claim.
 
-telegram · zaihuapd · Dec 30, 05:37
+hackernews · jasondavies · Dec 31, 18:35 · [Discussion](https://news.ycombinator.com/item?id=51136885)
 
-**「Background」** glibc is a core library used by Linux programs, including for language and character-encoding settings. Some programs run with elevated privileges through setuid, making flaws in the library a potential route for local privilege escalation.
+**「Background」** A pretrained base model is not necessarily tuned to follow instructions or hold a conversation. River’s model card recommends using River-1-Base with raw document or code completion prompts.
 
-**「Impact」** Linux administrators should check their distribution’s security advisories and apply relevant glibc updates; the report does not establish which versions are affected or whether a fix is available for each distribution.
+**「Community discussion」** One commenter welcomed a quoted offer of free access to Kimi 3.1 Pro and DeepSeek V4.1 Flash in exchange for sharing model traces, saying users could choose which conversations to disclose. Another asked whether River-1-Base is the largest open-weight model, a claim not established by the supplied material.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://wakefield.co/research/glibc-local-privilege-escalation">glibc local root bug, CVE-2026-136270 · Wakefield</a></li>
-<li><a href="https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html">26-Year-Old glibc Flaw Could Let Local Attackers Escalate ...</a></li>
+<li><a href="https://huggingface.co/riverai-org/River-1-Base">riverai-org/ River - 1 - Base · Hugging Face</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#Linux`, `#glibc`, `#privilege escalation`, `#security vulnerabilities`
+**Tags**: `#open-weight-models`, `#large-language-models`, `#model-scale`, `#data-privacy`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [Alibaba Releases Qwen-Audio-4 Speech Models](https://www.ithome.com/1/049/656.htm) ⭐️ 7.0/10
+### [Grok 5 Post Prompts Discussion of Model Training and Safeguards](https://spacexsi.com/news/grok-5) ⭐️ 7.0/10
 
-Alibaba released the Qwen-Audio-4 family of Live, text-to-speech \(TTS\), and speech recognition models, with APIs available through the Qwen AI platform. The company says its TTS model supports 138 languages and 24 dialects, has a 2.16% Chinese error rate, and ranks first in both speech synthesis and voice cloning on the Artificial Analysis leaderboard. Live API pricing starts at 0.18 yuan per minute. Alibaba says some model post-training was completed on its T-Head Zhenwu 810 chip.
+A post titled “Grok 5” prompted discussion of a purported 1.8-trillion-parameter looped transformer trained on 100 trillion tokens. The article was not supplied, so those specifications, the model’s release status, and its availability cannot be verified from the provided material.
 
-telegram · zaihuapd · Dec 30, 07:04
+hackernews · jdoliner · Dec 31, 20:43 · [Discussion](https://news.ycombinator.com/item?id=51138528)
 
-**「How the rankings work」** Artificial Analysis ranks text-to-speech models using Elo ratings derived from blind listener comparisons of naturalness. Its voice-cloning leaderboard also uses blind comparisons, assessing voice fidelity, response quality and overall preference.
+**「Background」** A looped transformer reuses some neural-network layers across multiple passes, allowing it to perform more computation without adding a separate set of parameters for each pass.
 
-<details><summary>References</summary>
-<ul>
-<li><a href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice">Text to Speech Leaderboard - Top AI Speech Models ...</a></li>
-<li><a href="https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice">Controlled Voice Leaderboard - Top AI Voice Cloning Models ...</a></li>
+**「Community discussion」** One commenter welcomed the post’s stated approach to safeguards, arguing that AI providers should avoid refusing legitimate work. Another highlighted a reported chart claiming Grok 5 trained about 20 times faster than Grok 4.5; that claim is not independently verified in the supplied material.
 
-</ul>
-</details>
-
-**Tags**: `#Qwen`, `#speech models`, `#text-to-speech`, `#speech recognition`, `#AI APIs`
+**Tags**: `#large language models`, `#Grok`, `#model training`, `#AI safety`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [Qwen releases Qwen-Image-3.5 for generation and editing](https://x.com/Alibaba_Qwen/status/2138184689110405281) ⭐️ 7.0/10
+### [Self-reproducing loop reportedly spans 9,502 programming languages](https://ghuntley.com/quine/) ⭐️ 7.0/10
 
-Qwen released Qwen-Image-3.5, an image generation and editing model supporting text-to-image, image-to-image and multi-turn editing. It can reference up to 10 images, produce transparent RGBA images natively and render text in dozens of languages. Qwen claims the model maintains pixel-level consistency after more than 100 editing rounds; no independent benchmark is provided. Input images cost $0.008 each at both 1K and 2K, while outputs cost $0.012 per 1K image or $0.024 per 2K image.
+A reported self-reproducing programming loop spans 9,502 languages. The project describes an AI coding-agent workflow using an offline sandbox and byte-exact feedback to produce working programs in obscure languages.
 
-telegram · zaihuapd · Dec 30, 09:56
+hackernews · ghuntley · Dec 31, 13:55 · [Discussion](https://news.ycombinator.com/item?id=51132740)
 
-**「Background」** RGBA images add an alpha channel to red, green and blue color channels, allowing pixels to be fully or partially transparent. This makes it possible to place an image over another background without first removing a solid backdrop.
+**「What is a quine relay?」** A quine is a program that outputs its own source code. A quine relay extends the idea across languages: each program outputs the next, until the final program reproduces the first.
 
-**Tags**: `#Qwen`, `#图像生成`, `#图像编辑`, `#多模态模型`, `#API 定价`
-
----
-
-<a id="item-tech-news-7"></a>
-### [Xiaomi unveils Robotics-2 embodied model](https://t.cj.sina.com.cn/articles/view/5953466493/162dab07d06101j00g) ⭐️ 7.0/10
-
-Xiaomi has unveiled Xiaomi-Robotics-2, an embodied AI model that it says powered two robots folding 3,294 material boxes during 20 hours of continuous autonomous work at a Xiaomi car factory. The company reports average task progress of 78.1% and a 54.2% success rate across 48 open tasks, and says the model matched its predecessor’s performance using one-fifth of the fine-tuning data. Xiaomi plans to open-source the model and offer an API, but the source gives no availability date; the performance claims lack methodological detail and independent verification.
-
-telegram · zaihuapd · Dec 30, 11:40
-
-**「Background」** Embodied AI models help robots perceive their surroundings and select physical actions to carry out tasks.
-
-**Tags**: `#具身智能`, `#机器人`, `#工业自动化`, `#模型开源`
-
----
-
-<a id="item-tech-news-8"></a>
-### [China’s First Mandatory L2 Driving Assistance Standard Takes Effect](https://www.cs.com.cn/ssgs/cj2020/2026/12/30/detail_2026123010062992.html) ⭐️ 7.0/10
-
-China’s first mandatory national standard for L2 combined driving assistance systems, GB 47955—2026, takes effect on January 1, 2027. It defines three functional categories: basic single-lane assistance, basic multi-lane assistance and navigation-assisted driving. The standard covers driver-state monitoring, human-machine interaction, responsibility boundaries and data recording; test scenarios include construction zones and roundabouts.
-
-telegram · zaihuapd · Dec 30, 13:38
-
-**「Background」** Level 2 driver assistance can control both steering and speed, but the human driver must remain engaged and supervise the system.
-
-**Tags**: `#辅助驾驶`, `#汽车安全`, `#国家标准`, `#智能网联汽车`
-
----
-
-<a id="item-tech-news-9"></a>
-### [Greece to restrict social media use for children under 15](https://thenextweb.com/news/greece-social-media-ban-under-15-starts-1-january) ⭐️ 7.0/10
-
-Greece will prohibit children under 15 from using social media starting January 1, 2027, in what the report calls the EU’s first nationwide ban of its kind. The law covers Facebook, Instagram, TikTok and LinkedIn, while only the social features of YouTube and Snapchat are restricted. The report says eligibility is based on birth year: children born in 2012 can still use the services, while those born in 2013 must wait until January 1, 2028. Meta and TikTok have pledged to disable underage accounts, and platforms that violate the law face fines of up to 6% of global annual sales.
-
-telegram · zaihuapd · Dec 30, 15:23
-
-**「Background」** Prime Minister Kyriakos Mitsotakis had previously announced plans to restrict social media access for children under 15. According to the source, Greece passed the law in October.
+**「Community discussion」** Commenters challenged the broader claim that LLMs can program in every existing language, pointing to poorly documented or incompatible grammars as potential obstacles. Another argued that language and ecosystem experience still shapes developers’ thinking, while a toy-language creator reported finding their own language in the loop.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://www.globalbankingandfinance.com/factbox-from-australia-europe-countries-move-curb-childrens/">Countries Move to Curb Children&#x27;s Social Media Access</a></li>
+<li><a href="https://github.com/mame/quine-relay">GitHub - mame/ quine - relay : An uroboros program with 100+...</a></li>
+<li><a href="https://community.cadence.com/cadence_blogs_8/b/breakfast-bytes/posts/quines-self-reproducing-programs">Quines on Valentine&#x27;s - Breakfast Bytes - Cadence Blogs - Cadence...</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#社交媒体`, `#未成年人保护`, `#科技监管`, `#希腊`, `#平台合规`
+**Tags**: `#quine`, `#programming languages`, `#AI coding agents`, `#software engineering`
 
 ---
 
-<a id="item-tech-news-10"></a>
-### [SpaceX reportedly halted Grok training using Anthropic models](https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html) ⭐️ 7.0/10
+<a id="item-tech-news-7"></a>
+### [Anthropic blocked intrusion attempts similar to Google breach, source says](https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/) ⭐️ 7.0/10
 
-SpaceX engineers secretly used Anthropic AI models to train the Grok chatbot, according to people familiar with the matter cited by The New York Times. After Anthropic executives objected, SpaceX reportedly cut employees’ access to the models and halted a Grok training project involving hundreds of employees; Tesla engineers’ access was also cut around the same time. Tesla’s access and that of some SpaceX engineers were restored days later, but SpaceX engineers involved in Grok training remained permanently barred, the report said.
+Anthropic detected and blocked attempts to breach its systems, with no indication that anything was stolen, Reuters reported, citing a person familiar with the matter. The person said source code, customer and employee data, models, and model weights were unaffected. CEO Dario Amodei also said the company had avoided attacks that week and planned to prioritize security further in January.
 
-telegram · zaihuapd · Dec 30, 15:59
+telegram · zaihuapd · Dec 31, 05:00
 
-**「Background」** One way to train an AI model is to use examples generated by another model. The report does not specify how Anthropic’s models were used in Grok’s training.
+**「Background」** Google previously said attackers stole code for two newly released Gemini models on December 24–25.
 
-**Tags**: `#Anthropic`, `#Grok`, `#SpaceX`, `#AI 模型训练`, `#科技行业`
+**「Related breach」** The reported attempts resembled an intrusion disclosed by Google, which said attackers stole code for two newly released Gemini models between December 24 and 25.
+
+**Tags**: `#Anthropic`, `#谷歌`, `#AI安全`, `#网络攻击`
+
+---
+
+<a id="item-tech-news-8"></a>
+### [ReconX Finds iPhone Exploit Tools on Over 2,000 Websites](https://reconx.io/research/darksword-iphone-hack-infected-websites) ⭐️ 7.0/10
+
+ReconX says it had found iPhone exploit tools, including DarkSword and Coruna, on more than 2,000 websites as of December 30. More than 500 of those sites belonged to public institutions, banks, schools, hospitals, businesses and media organizations. According to ReconX, simply opening an infected page could compromise an iPhone without a further click or download; DarkSword targets iOS 18.4 through 18.7.2 and can access messages, saved passwords and crypto wallets. The firm also says attackers are targeting iOS 26 and have succeeded against iOS 26.0.0.
+
+telegram · zaihuapd · Dec 31, 07:55
+
+**「Background」** An exploit kit is a collection of code designed to take advantage of software vulnerabilities. Web-based kits can be delivered through compromised pages, potentially attacking a visitor’s device without a separate download.
+
+**Tags**: `#iOS security`, `#mobile exploits`, `#web security`, `#threat intelligence`
 
 ---
 
 ## Financial News
 
 <a id="item-finance-news-1"></a>
-### [Fed officials expect further rate increases](https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html) ⭐️ 8.0/10
+### [Report: Trump signs ban on China-linked vehicles](https://www.reuters.com/world/us/trump-signs-legislation-ban-chinese-cars-through-least-2042-2026-12-31/) ⭐️ 7.0/10
 
-Minutes from the Federal Reserve’s December meeting show that almost all officials expected further interest rate increases, with some open to larger moves if inflation failed to make convincing progress toward the Fed’s 2% target.
+A Telegram post citing Reuters reports that President Donald Trump signed a law on December 30 banning the import, manufacture and sale of China-linked vehicles and related technology in the United States until at least 2042. The linked Reuters report has not been verified.
 
-rss · CNBC Finance · Dec 30, 19:43
+telegram · zaihuapd · Dec 31, 07:18
 
-**「Background」** At the meeting, officials unanimously raised the Fed’s key overnight borrowing rate by a quarter of a percentage point to a range of 4% to 4.25%.
-
-**Tags**: `#Federal Reserve`, `#interest rates`, `#inflation`, `#monetary policy`
-
----
-
-<a id="item-finance-news-2"></a>
-### [Oracle reportedly plans Broadcom financing for OpenAI chips](https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html) ⭐️ 7.0/10
-
-Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI’s custom chips, which it could then lease to OpenAI, The Information reported, citing two people familiar with the matter. Regulatory filings disclosed matching terms but did not identify the companies’ counterparties or the chips.
-
-telegram · zaihuapd · Dec 30, 07:31
-
-**「Background」** Broadcom helped design the chips with OpenAI, according to The Information; the companies’ regulatory filings did not name each other or the chips.
+**「Background」** Congress passed the legislation amid lawmakers’ concerns about national security and American jobs.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html?fr=sycsrp_catchall">Broadcom, not Nvidia, is financing Oracle&#x27;s $15.7 billion AI ...</a></li>
+<li><a href="https://www.independent.co.uk/news/world/americas/donald-trump-chinese-cars-ban-congress-b3110471.html">Trump signs legislation banning Chinese cars ... | The Independent</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#甲骨文`, `#博通`, `#OpenAI`, `#芯片融资`
-
----
-
-<a id="item-finance-news-3"></a>
-### [China sets rules for food delivery subsidies](https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=7818677859660477132&amp;amp;channelId=1215) ⭐️ 7.0/10
-
-China’s market regulator issued rules barring food delivery platforms from forcing merchants to join subsidy programs or requiring merchants and couriers to bear subsidy costs. Platforms must also disclose subsidy rules at least seven days in advance.
-
-telegram · zaihuapd · Dec 30, 12:53
-
-**「Background」** China’s market regulator released a draft of the rules for public consultation in June 2026.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://paper.people.com.cn/rmrb/pc/content/202606/18/content_30163765.html">我国将 规 范 外 卖 平 台 补 贴 行 为</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#平台监管`, `#外卖行业`, `#补贴政策`, `#反不正当竞争`
+**Tags**: `#美国贸易政策`, `#中国汽车`, `#汽车产业`, `#中美关系`
 
 ---
